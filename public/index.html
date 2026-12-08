@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Kemikollen – granska kemiska påståenden och källor, åk 7–9</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-08">
+<meta name="description" content="Kemikollen för åk 7–9: granska kemiska påståenden i reklam, värdera källor och ta ställning i frågor om miljö och hälsa. Kemikaliefri, naturligt, dos och risk, forskningsöversikt, myndighet och anonym källa. Frågorna läses upp med förinspelad röst.">
+<meta name="theme-color" content="#FBF3EA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://kemikollen.skolappar.org/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kemikollen – granska kemiska påståenden och källor, åk 7–9">
+<meta property="og:description" content="Kemi åk 7–9: informationssökning, kritisk granskning och ställningstaganden i frågor om miljö och hälsa.">
+<meta property="og:image" content="https://kemikollen.shipholm.dev/og.png">
+<meta property="og:url" content="https://kemikollen.shipholm.dev/">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Kemikollen</h1>
+    <p class="starttext">Reklam säger att schampot är kemikaliefritt och att medlet är naturligt. Men vad betyder orden, och vem ska man tro på? Läs frågan, lyssna om du vill, och tryck på svaret som stämmer. Nivå 1 handlar om orden i reklamen: kemikaliefri, naturligt, effektivare, testat av experter och fri från. Nivå 2 handlar om källan: myndigheter som Livsmedelsverket och EFSA, forskningsöversikter, djurstudier och anonyma kommentarer. Nivå 3 handlar om risk och ställning: dos och exponering, argument som går att kontrollera och vad som får dig att ändra dig. Ett fel kostar ingenting: du får en ledtråd, och efter två försök lyser rätt svar.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 7–9, kemi. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, kemi åk 7–9:</strong> ”Informationssökning, kritisk granskning och användning av information som rör kemi. Argumentation och ställningstaganden i aktuella frågor som rör miljö och hälsa.” (KE.7-9.2.3)</p>
+      <p>Appen tränar kunskapskravet i tre nivåer med fem uppgifter i varje. Nivå 1 låter eleven syna kemiska påståenden i reklam: vad ”kemikaliefri” och ”naturligt” egentligen säger, varför en effektivitetsjämförelse behöver ett ”än vad”, och varför ”testat av experter” utan källa inte går att kontrollera. Nivå 2 handlar om att välja och värdera källa: myndighetssammanställningar från Livsmedelsverket och EFSA, forskningsöversikter, en enstaka djurstudie med hög dos, och anonyma kommentarer. Nivå 3 handlar om risk och ställningstagande: skillnaden mellan fara och risk, dos och exponering, att många små källor kan summeras, och vad som ska få en att ändra sin åsikt. Varje svar följs av en förklaring som skrivs och läses upp, så att eleven får själva tankegången och inte bara rätt bokstav.</p>
+      <p>Alla bilder ritas i koden – inga foton, inga figurer från andra. Frågorna läses upp med förinspelad röst och står också skrivna, så appen fungerar med ljudet avstängt. Inga konton, ingen reklam, inga länkar ut och inga uppgifter om barn.</p>
+      <p class="rost">Röst: omni (Shipholms rösttjänst). Fakta: Lgr22 och Skolverkets kursplan för kemi åk 7–9, Livsmedelsverket, EFSA och Kemikalieinspektionen.</p>
+    </div>
+    <p class="version">Version 1 · uppdaterad 2026-12-08</p>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Orden i reklamen</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <p id="fragText" aria-live="polite"></p>
+  <div id="scen">
+    <canvas id="duk" role="img" aria-label="Tecknad bild: en telefon med ett reklaminlägg om en flaska och tre pratbubblor med påståenden; en myndighetsbyggnad, en forskningssida med stapeldiagram och en anonym pratbubbla på en hylla; en våg med en stor dos på ena sidan och många små källor på den andra"></canvas>
+    <div id="kotte" aria-hidden="true"></div>
+  </div>
+  <div id="svar"></div>
+  <p id="svarText" aria-live="polite"></p>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <p id="rutaSiffra"></p>
+    <button id="rutaKnapp" type="button" aria-label="Fortsätt">▶</button>
+  </div>
+</div>
+
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
